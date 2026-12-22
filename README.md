@@ -1,7 +1,7 @@
 # threat-intelligence-reports
 Cyber Threat Intelligence (CTI) &amp; OSINT investigation reports featuring IOC enrichment, infrastructure analysis, and MITRE ATT&amp;CK mappings.
 # Threat Intelligence Report: DEV#POPPER / PolinRider Malicious GitHub Repository Hosting Stage-1 Loader (`init`)
-**Date:** 2026-12-22 | **Author:** Johannes Raymond (@YohanRen) | **TLP:** TLP:CLEAR
+**Date:** 2026-12-22 | **Author:** Johannes Raymond | **TLP:** TLP:CLEAR
 
 ## 1. Executive Summary
 * **Threat Type:** Software Supply-Chain Attack / Malicious Coding Assessment (DEV#POPPER & PolinRider)
