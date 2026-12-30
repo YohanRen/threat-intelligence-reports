@@ -1,11 +1,11 @@
 # Threat Intelligence Reports
 
 TLP:CLEAR threat intelligence reports on live malware
-infrastructure, IoT botnets, and supply-chain campaigns.
+infrastructure, IoT botnets and supply-chain campaigns.
 
 Reports are based on multi-source IOC enrichment and
 validation using VirusTotal, AbuseIPDB, ThreatFox,
-AlienVault OTX, and abuse.ch URLhaus.
+AlienVault OTX and abuse.ch URLhaus.
 
 ## Areas of Focus
 
