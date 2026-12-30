@@ -20,9 +20,9 @@ AlienVault OTX and abuse.ch URLhaus.
 
 | Date | Report | Focus |
 | --- | --- | --- |
-| 2026-12 | [DEV#POPPER / PolinRider](devpopper-polinrider-analysis.md) | Supply-chain payload, blockchain dead-drop C2 |
-| 2026-12 | [Hajime IoT Botnet](hajime-iot-botnet-analysis.md) | Botnet distribution infrastructure |
-| 2026-12 | [Multi-Source IOC Validation](multi-source-ioc-enrichment-validation.md) | Mozi, VShell, ARTEX, IClickFix and related activity |
+| 2026-12-22 | [DEV#POPPER / PolinRider](devpopper-polinrider-analysis.md) | Supply-chain payload, blockchain dead-drop C2 |
+| 2026-12-23 | [Hajime IoT Botnet](hajime-iot-botnet-analysis.md) | Botnet distribution infrastructure |
+| 2026-12-30 | [Multi-Source IOC Validation](multi-source-ioc-enrichment-validation.md) | Mozi, VShell, ARTEX, IClickFix and related activity |
 
 ## Methodology
 
