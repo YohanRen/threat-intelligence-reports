@@ -2,72 +2,72 @@
 
 **Date:** 2026-12-30  
 **Analyst:** Johannes Raymond  
-**Tool:** [hiderox](https://github.com/YohanRen/hiderox)
+**Tool:** [Hiderox](https://github.com/YohanRen/hiderox)
 
 ## Executive Summary
 
-Six indicators (2 hashes, 2 domains, 2 IPs) were enriched across VirusTotal, ThreatFox, AlienVault OTX, AbuseIPDB, and Shodan. All six returned a `MALICIOUS` verdict. This batch validated hiderox verdict tuning, including escalation of high-confidence ThreatFox botnet command-and-control matches.
+Six indicators (two hashes, two domains and two IP addresses) were enriched using VirusTotal, ThreatFox, AlienVault OTX, AbuseIPDB and Shodan.
 
-## Indicators
-
-| IOC | Type | VT Malicious | ThreatFox | OTX Pulses | Abuse Score | Shodan Vulns | Tor | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `4293c1d8574dc87c58360d6bac3daa182f64f7785c9d41da5e0741d2b1817fc7` | hash | 51 | 100 | 50 | 0 | 0 | False | MALICIOUS |
-| `4a8189688dba9dec8a2903f325a685f2a5cd5e8194cad786c3afc251cada8742` | hash | 5 | 50 | 0 | 0 | 0 | False | MALICIOUS |
-| `106[.]75[.]239[.]246` | ip | 0 | 80 | 1 | 0 | 0 | False | MALICIOUS |
-| `grairdoara[.]pro` | domain | 4 | 90 | 0 | 0 | 0 | False | MALICIOUS |
-| `themestatic[.]com` | domain | 2 | 90 | 0 | 0 | 0 | False | MALICIOUS |
-| `47[.]245[.]122[.]2` | ip | 1 | 80 | 0 | 0 | 0 | False | MALICIOUS |
+Hiderox classified all six as **MALICIOUS**. The results demonstrate how combining reputation data, threat-intelligence records and infrastructure context can help identify malicious indicators that may receive limited VirusTotal detections.
 
 ## Key Findings
 
-- All 6 indicators classified `MALICIOUS`.
-- The lead hash showed 51 VirusTotal detections, ThreatFox confidence 100, and 50 OTX pulses: strong cross-source agreement.
-- Network indicators relied more heavily on ThreatFox confidence (80-90) where VirusTotal detections were low, showing why single-source scoring under-classifies live infrastructure.
-- No indicator was a Tor exit node and no Shodan vulnerabilities were recorded in this batch.
+- All six indicators received MALICIOUS verdicts from Hiderox.
+- The lead hash returned 51 VirusTotal detections, a ThreatFox confidence score of 100 and 50 associated OTX pulses.
+- Several network indicators had low VirusTotal detection counts but stronger ThreatFox confidence scores (80–90) highlighting the limitations of relying on a single reputation source.
+- Reporter attribution associated the indicators with Mozi, CoinMiner, VShell, ARTEX, IClickFix and an unidentified loader.
+- Two IP addresses were identified in ThreatFox as botnet command-and-control infrastructure:
+    - `106[.]75[.]239[.]246:8084` — VShell
+    - `47[.]245[.]122[.]2:8787` — ARTEX
+- The two delivery domains were attributed to the same ThreatFox reporter although this alone does not establish that they belong to the same campaign.
+- No Shodan vulnerabilities or Tor exit-node matches were returned for the six indicators.
 
-- Reporter attribution identified the malware families behind all 6 IOCs: Mozi and CoinMiner payloads, VShell and ARTEX botnet C2, an IClickFix delivery domain, and a Magecart-style loader domain.
-- Two IOCs were active botnet command-and-control endpoints (`106[.]75[.]239[.]246:8084` VShell, `47[.]245[.]122[.]2:8787` ARTEX), both reported by fe80_network with confidence 100.
-- The two delivery domains (`grairdoara[.]pro`, `themestatic[.]com`) were reported by Serge_stu, showing how one reporter can surface related payload-delivery infrastructure.
+## Indicator Summary
 
-## MITRE ATT&CK
+| Indicator | Type | VT Detections | ThreatFox Confidence | OTX Pulses | Verdict |
+|---|---|---:|---:|---:|---|
+| `4293c1d8574dc87c58360d6bac3daa182f64f7785c9d41da5e0741d2b1817fc7` | Hash | 51 | 100 | 50 | MALICIOUS |
+| `4a8189688dba9dec8a2903f325a685f2a5cd5e8194cad786c3afc251cada8742` | Hash | 5 | 50 | 0 | MALICIOUS |
+| `106[.]75[.]239[.]246` | IP | 0 | 80 | 1 | MALICIOUS |
+| `grairdoara[.]pro` | Domain | 4 | 90 | 0 | MALICIOUS |
+| `themestatic[.]com` | Domain | 2 | 90 | 0 | MALICIOUS |
+| `47[.]245[.]122[.]2` | IP | 1 | 80 | 0 | MALICIOUS |
 
-| Tactic | Technique |
-| --- | --- |
-| Command and Control | T1071 Application Layer Protocol |
-| Command and Control | T1105 Ingress Tool Transfer |
-| Execution | T1204 User Execution |
+## Reporter Attribution
+
+| Indicator | Associated Threat | Reporter | Reference |
+|---|---|---|---|
+| First hash | Mozi | adliwahid | [URLhaus #4400978](https://urlhaus.abuse.ch/url/4400978/) |
+| Second hash | CoinMiner | NDA0E | [URLhaus #4400295](https://urlhaus.abuse.ch/url/4400295/) |
+| `106[.]75[.]239[.]246:8084` | VShell botnet C2 | fe80_network | [ThreatFox #2132892](https://threatfox.abuse.ch/ioc/2132892/) |
+| `grairdoara[.]pro` | IClickFix payload delivery | Serge_stu | [ThreatFox #2132672](https://threatfox.abuse.ch/ioc/2132672/) |
+| `themestatic[.]com` | Unknown loader | Serge_stu | [ThreatFox #2132435](https://threatfox.abuse.ch/ioc/2132435/) |
+| `47[.]245[.]122[.]2:8787` | ARTEX botnet C2 | fe80_network | [ThreatFox #2132657](https://threatfox.abuse.ch/ioc/2132657/) |
 
 ## Recommendations
 
-- Block the listed IPs and domains at perimeter and DNS layers.
-- Hunt endpoints and logs for both hashes and for connections to the listed infrastructure.
-- Alert on future ThreatFox `botnet_cc` matches at 80% confidence or higher.
+- Review and block confirmed malicious indicators at relevant network and DNS controls.
+- Search endpoint telemetry and network logs for the listed hashes, domains and IP addresses.
+- Investigate ThreatFox `botnet_cc` matches with confidence scores of 80 or higher using additional context before taking action.
+- Revalidate infrastructure indicators periodically because malicious infrastructure can change ownership or activity.
 
-## Methodology
+## Methodology and Limitations
 
-IOCs were enriched with hiderox using VirusTotal, ThreatFox, AlienVault OTX, AbuseIPDB, and Shodan. Indicators above are defanged.
+Indicators were enriched through Hiderox using VirusTotal, ThreatFox, AlienVault OTX, AbuseIPDB and Shodan.
+
+Threat classifications and reporter attributions reflect records returned by these sources at the time of enrichment. OTX pulse counts are associated records not necessarily independent confirmations. Zero Shodan vulnerability results and negative Tor checks do not establish that an indicator is safe.
+
+The batch demonstrates Hiderox's multi-source enrichment and verdict output. Further controlled testing against known benign and malicious indicators would strengthen validation of its verdict-tuning logic.
 
 ## References
 
 - [VirusTotal](https://www.virustotal.com)
-- [ThreatFox by abuse.ch](https://threatfox.abuse.ch)
+- [ThreatFox](https://threatfox.abuse.ch)
 - [AlienVault OTX](https://otx.alienvault.com)
 - [AbuseIPDB](https://www.abuseipdb.com)
 - [Shodan](https://www.shodan.io)
-- [MITRE ATT&CK T1071](https://attack.mitre.org/techniques/T1071/)
-- [MITRE ATT&CK T1105](https://attack.mitre.org/techniques/T1105/)
-- [hiderox](https://github.com/YohanRen/hiderox)
+- [Hiderox GitHub Repository](https://github.com/YohanRen/hiderox)
+- [fe80 VShell finding](https://c2.fe80.network/finding/01a2c6ad-e980-77c6-b286-c6a1380bb337)
+- [fe80 ARTEX finding](https://c2.fe80.network/finding/01a2c665-14f8-7cbc-95fb-cb5d2d4fc230)
 
-## Reporter Attribution
-
-| IOC | Malware / Threat | Reporter | Source |
-| --- | --- | --- | --- |
-| `4293c1d8574dc87c58360d6bac3daa182f64f7785c9d41da5e0741d2b1817fc7` | Mozi | adliwahid | [URLhaus 4400978](https://urlhaus.abuse.ch/url/4400978/) |
-| `4a8189688dba9dec8a2903f325a685f2a5cd5e8194cad786c3afc251cada8742` | CoinMiner | NDA0E | [URLhaus 4400295](https://urlhaus.abuse.ch/url/4400295/) |
-| `106[.]75[.]239[.]246:8084` | VShell botnet_cc | fe80_network | [ThreatFox 2132892](https://threatfox.abuse.ch/ioc/2132892/) |
-| `grairdoara[.]pro` | IClickFix payload_delivery | Serge_stu | [ThreatFox 2132672](https://threatfox.abuse.ch/ioc/2132672/) |
-| `themestatic[.]com` | Unknown Loader payload_delivery | Serge_stu | [ThreatFox 2132435](https://threatfox.abuse.ch/ioc/2132435/) |
-| `47[.]245[.]122[.]2:8787` | ARTEX botnet_cc | fe80_network | [ThreatFox 2132657](https://threatfox.abuse.ch/ioc/2132657/) |
-
-Original reporter references: [fe80 VShell finding](https://c2.fe80.network/finding/01a2c6ad-e980-77c6-b286-c6a1380bb337), [fe80 ARTEX finding](https://c2.fe80.network/finding/01a2c665-14f8-7cbc-95fb-cb5d2d4fc230).
+**TLP:CLEAR**
