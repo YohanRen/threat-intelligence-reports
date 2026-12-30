@@ -1,22 +1,53 @@
 # Threat Intelligence Reports
 
-Cyber Threat Intelligence (CTI) & OSINT investigation reports by **Johannes Raymond**, featuring IOC enrichment, infrastructure analysis and MITRE ATT&CK mappings.
+TLP:CLEAR threat intelligence reports on live malware
+infrastructure, IoT botnets, and supply-chain campaigns.
+
+Reports are based on multi-source IOC enrichment and
+validation using VirusTotal, AbuseIPDB, ThreatFox,
+AlienVault OTX, and abuse.ch URLhaus.
+
+## Areas of Focus
+
+- IOC enrichment and validation
+- Malware infrastructure analysis
+- OSINT and threat tracking
+- MITRE ATT&CK mapping
+- Threat intelligence reporting
+- Mitigation recommendations
 
 ## Reports
 
-| Date | Report | Summary |
+| Date | Report | Focus |
 | --- | --- | --- |
-| 2026-12-30 | [Multi-Source IOC Enrichment Validation](multi-source-ioc-enrichment-validation.md) | Cross-source enrichment of 6 malicious hashes, domains and IPs validating hiderox verdict tuning |
-| 2026-12-23 | [Hajime IoT Botnet Analysis](hajime-iot-botnet-analysis.md) | Active Hajime ELF payload hosting on a compromised Italian residential IP; 51 VirusTotal detections, abuse notification dispatched |
-| 2026-12-22 | [DEV#POPPER / PolinRider Analysis](devpopper-polinrider-analysis.md) | Malicious GitHub repository hosting a Stage-1 loader (`init`) linked to the DEV#POPPER / PolinRider campaign |
+| 2026-12 | DEV#POPPER / PolinRider | Supply-chain payload, blockchain dead-drop C2 |
+| 2026-12 | Hajime IoT Botnet | Botnet distribution infrastructure |
+| 2026-12 | Multi-Source IOC Validation | Mozi, VShell, ARTEX, IClickFix and related activity |
 
 ## Methodology
 
-- IOC capture from public feeds (URLhaus, ThreatFox)
-- Enrichment and cross-source validation with [hiderox](https://github.com/YohanRen/hiderox), VirusTotal, AbuseIPDB, and AlienVault OTX
-- MITRE ATT&CK mapping, defanged IOCs and actionable detection recommendations
-- Abuse notification to hosting providers where applicable
+- IOCs sourced from abuse.ch URLhaus and ThreatFox
+- Enrichment across VirusTotal, AbuseIPDB, AlienVault OTX,
+  Shodan, URLScan.io and WHOIS
+- Adversary behaviour mapped to MITRE ATT&CK
+- Network IOCs defanged
+- Original reporters credited in each report
 
-## Author
+## Related Tooling
 
-Johannes Raymond — CTI / OSINT analyst
+- [Hiderox](https://github.com/YohanRen/hiderox) -
+  multi-source IOC enrichment CLI used during investigations
+
+## Scope and Disclaimer
+
+These reports are produced for defensive cybersecurity
+research, threat intelligence development and educational
+purposes.
+
+Findings reflect observations made during the stated
+investigation periods. IOC reputation, infrastructure
+associations and threat classifications may change over time.
+
+Campaign attribution and threat assessments are based on
+available evidence and should be interpreted within the
+limitations documented in each report.
