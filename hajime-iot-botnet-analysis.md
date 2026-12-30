@@ -93,7 +93,6 @@ Enrichment results reflect observations at the time of querying. OTX pulses may 
 - AlienVault OTX – Associated threat pulses.
 - MITRE ATT&CK – https://attack.mitre.org/
 
-*Note: Add direct source URLs, record identifiers and retrieval timestamps before publication.*
 
 **Analyst:** Johannes Raymond  
 **Focus:** CTI | OSINT | IOC Analysis | IoT Threat Research

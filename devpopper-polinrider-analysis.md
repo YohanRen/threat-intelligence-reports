@@ -89,7 +89,6 @@ ThreatFox and OTX returned no matching records at the time of enrichment; this d
 - eSentire – DEV#POPPER threat research.
 - MITRE ATT&CK – https://attack.mitre.org/
 
-*Note: Add direct source URLs and retrieval timestamps before publication.*
 
 **Analyst:** Johannes Raymond  
 **Focus:** CTI | OSINT | IOC Analysis | Security Research
