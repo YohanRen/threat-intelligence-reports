@@ -42,3 +42,14 @@ Six indicators (2 hashes, 2 domains, 2 IPs) were enriched across VirusTotal, Thr
 ## Methodology
 
 IOCs were enriched with hiderox using VirusTotal, ThreatFox, AlienVault OTX, AbuseIPDB, and Shodan. Indicators above are defanged.
+
+## References
+
+- [VirusTotal](https://www.virustotal.com)
+- [ThreatFox by abuse.ch](https://threatfox.abuse.ch)
+- [AlienVault OTX](https://otx.alienvault.com)
+- [AbuseIPDB](https://www.abuseipdb.com)
+- [Shodan](https://www.shodan.io)
+- [MITRE ATT&CK T1071](https://attack.mitre.org/techniques/T1071/)
+- [MITRE ATT&CK T1105](https://attack.mitre.org/techniques/T1105/)
+- [hiderox](https://github.com/YohanRen/hiderox)
