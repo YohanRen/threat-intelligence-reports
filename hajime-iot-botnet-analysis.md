@@ -21,7 +21,7 @@
   * Hajime is a peer-to-peer (P2P) IoT worm targeting embedded Linux architectures (such as ARM). Unlike centralized Mirai variants, Hajime uses a distributed BitTorrent DHT-like overlay network to receive signed configuration updates and restricts access to vulnerable Telnet ports after infection while expanding its P2P botnet mesh.
 
 ## 3. MITRE ATT&CK Mapping
-* **T1190 (Exploit Public-Facing Application) / T1110 (Brute Force):** Scanning and compromising exposed Telnet/SSH interfaces on IoT devices.
+* **T1110 (Brute Force):** Scanning and compromising exposed Telnet/SSH interfaces on IoT devices.
 * **T1105 (Ingress Tool Transfer):** Downloading the hidden ARM ELF binary (`/.i`) from `2[.]193[.]36[.]226:30263`.
 * **T1564.001 (Hide Artifacts: Hidden Files and Directories):** Naming the dropped Linux executable with a leading dot (`.i`) to evade basic `ls` directory listings.
 * **T1071.001 (Application Layer Protocol: Web Protocols):** Retrieving stage-1 malware payloads over HTTP on high port `30263`.
@@ -31,14 +31,14 @@
 
 * **Malicious Payload URL:**
   * `hxxp://2[.]193[.]36[.]226:30263/.i`
-* **C2 / Payload Hosting IP:**
+* **Payload Hosting IP (Hajime uses P2P, no central C2):**
   * `2[.]193[.]36[.]226` (Port `30263`)
 * **File Artifacts:**
   * Filename: `.i` (ARM ELF Executable — `elf.hajime`)
   * SHA-256: `a04ac6d98ad989312783d4fe3456c53730b212c79a426fb215708b6c6daa3de3`
 
 ## 5. Defensive Recommendations
-* **Network & Perimeter Blocking:** Block inbound and outbound traffic to IP `2[.]193[.]36[.]226` (specifically `TCP/30263`) at perimeter firewalls and intrusion prevention systems (IPS).
+* **Network & Perimeter Blocking:** Block inbound and outbound traffic to IP `2[.]193[.]36[.]226` (specifically `TCP/30263`) at perimeter firewalls and intrusion prevention systems (IPS). Note: residential IP, apply block with expiry and review date in case of reassignment or cleanup.
 * **IoT & Router Hardening:** Disable legacy Telnet services (`TCP/23`) on all edge routers, cameras, and embedded Linux devices; enforce strong SSH key authentication and apply vendor firmware updates.
 * **Endpoint Threat Hunting:** Hunt across Linux/IoT hosts for hidden dot-prefixed binaries (`/.i`) in `/tmp` or `/var/run` and alert on file hash `a04ac6d98ad989312783d4fe3456c53730b212c79a426fb215708b6c6daa3de3`.
 
