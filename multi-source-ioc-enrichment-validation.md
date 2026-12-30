@@ -53,3 +53,16 @@ IOCs were enriched with hiderox using VirusTotal, ThreatFox, AlienVault OTX, Abu
 - [MITRE ATT&CK T1071](https://attack.mitre.org/techniques/T1071/)
 - [MITRE ATT&CK T1105](https://attack.mitre.org/techniques/T1105/)
 - [hiderox](https://github.com/YohanRen/hiderox)
+
+## Reporter Attribution
+
+| IOC | Malware / Threat | Reporter | Source |
+| --- | --- | --- | --- |
+| `4293c1d8574dc87c58360d6bac3daa182f64f7785c9d41da5e0741d2b1817fc7` | Mozi | adliwahid | [URLhaus 4400978](https://urlhaus.abuse.ch/url/4400978/) |
+| `4a8189688dba9dec8a2903f325a685f2a5cd5e8194cad786c3afc251cada8742` | CoinMiner | NDA0E | [URLhaus 4400295](https://urlhaus.abuse.ch/url/4400295/) |
+| `106[.]75[.]239[.]246:8084` | VShell botnet_cc | fe80_network | [ThreatFox 2132892](https://threatfox.abuse.ch/ioc/2132892/) |
+| `grairdoara[.]pro` | IClickFix payload_delivery | Serge_stu | [ThreatFox 2132672](https://threatfox.abuse.ch/ioc/2132672/) |
+| `themestatic[.]com` | Unknown Loader payload_delivery | Serge_stu | [ThreatFox 2132435](https://threatfox.abuse.ch/ioc/2132435/) |
+| `47[.]245[.]122[.]2:8787` | ARTEX botnet_cc | fe80_network | [ThreatFox 2132657](https://threatfox.abuse.ch/ioc/2132657/) |
+
+Original reporter references: [fe80 VShell finding](https://c2.fe80.network/finding/01a2c6ad-e980-77c6-b286-c6a1380bb337), [fe80 ARTEX finding](https://c2.fe80.network/finding/01a2c665-14f8-7cbc-95fb-cb5d2d4fc230).
