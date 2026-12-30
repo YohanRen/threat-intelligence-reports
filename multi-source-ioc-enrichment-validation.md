@@ -26,12 +26,17 @@ Six indicators (2 hashes, 2 domains, 2 IPs) were enriched across VirusTotal, Thr
 - Network indicators relied more heavily on ThreatFox confidence (80-90) where VirusTotal detections were low, showing why single-source scoring under-classifies live infrastructure.
 - No indicator was a Tor exit node and no Shodan vulnerabilities were recorded in this batch.
 
+- Reporter attribution identified the malware families behind all 6 IOCs: Mozi and CoinMiner payloads, VShell and ARTEX botnet C2, an IClickFix delivery domain, and a Magecart-style loader domain.
+- Two IOCs were active botnet command-and-control endpoints (`106[.]75[.]239[.]246:8084` VShell, `47[.]245[.]122[.]2:8787` ARTEX), both reported by fe80_network with confidence 100.
+- The two delivery domains (`grairdoara[.]pro`, `themestatic[.]com`) were reported by Serge_stu, showing how one reporter can surface related payload-delivery infrastructure.
+
 ## MITRE ATT&CK
 
 | Tactic | Technique |
 | --- | --- |
 | Command and Control | T1071 Application Layer Protocol |
 | Command and Control | T1105 Ingress Tool Transfer |
+| Execution | T1204 User Execution |
 
 ## Recommendations
 
